@@ -4,52 +4,54 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio website for Patrick Swanson (patrickswanson.com). A single-page site built with vanilla HTML, CSS, and JavaScript — no frameworks, no build tools, no dependencies.
+Personal website of Patrick Swanson (patrickswanson.com): one front page plus short notes. Vanilla HTML, CSS and JavaScript, assembled by the Jekyll that GitHub Pages runs on every push. No framework, no bundler, no third-party requests.
 
 ## Development
 
-**No build step required.** Serve `index.html` with any static server:
+`main` deploys automatically through GitHub Pages (custom domain in `CNAME`). Pages builds with Jekyll by itself; never add a `.nojekyll` file.
+
+Preview locally (Ruby needed, only for previewing):
 
 ```bash
-python3 -m http.server 8000
-# or
-npx serve .
+bundle install
+bundle exec jekyll serve
 ```
 
-ES6 module imports (`pong.js`) require an HTTP server; opening `index.html` directly via `file://` will fail due to CORS.
-
-**Deployment:** GitHub Pages from `main` branch. Custom domain configured via `CNAME` → `patrickswanson.com`. Push to `main` deploys automatically.
+Opening `index.html` directly does not work: it contains Liquid tags.
 
 ## Architecture
 
-### File Layout
+- `index.html`: the front page
+- `page.js`: the pen on the front page. No dependencies
+- `style.css`: all styling
+- `_layouts/default.html`: head, SEO tags, JSON-LD. `_layouts/note.html`: one note
+- `_includes/`: header, footer, one row in the list of notes, and `drawings/` (inline SVG)
+- `_posts/`: the notes, one Markdown file each. `README.md` explains how to add one
+- `notes/index.html`, `feed.xml`, `sitemap.xml`: generated from `_posts`
+- `fonts/`: self-hosted Newsreader and Instrument Sans
 
-- `index.html` — Entire page: markup, SEO metadata, structured data (Schema.org JSON-LD), and inline `<script type="module">` for all page logic
-- `styles.css` — All styling; uses CSS custom properties for theming
-- `pong.js` — Easter egg Pong game, exported as ES6 module class `PongGame`
-- `images/` — Content photos, `icons/` — social SVGs, `favicons/` — favicon variants
+### The front page stage
 
-### Design System
+`.track` is 330svh tall and holds a sticky, full-screen `.stage` with three `.scene`s. Scroll position picks the scene. For each one, the pen strikes out the old ending, writes the new one, draws the picture, and only then does the text appear (`.told`), so there is one thing to look at at a time.
 
-Terminal/GitHub Dark aesthetic using CSS custom properties:
+- `html.live`: the animated version. `html.calm`: three plain scenes stacked, used without JavaScript, with `prefers-reduced-motion`, or in very low windows. Both must always contain all the text.
+- Every animation step checks a run id and throws `Stop` when a newer scene has started. Keep that when adding steps, or fast scrolling breaks.
+- The headlines exist twice: `LINES` in `page.js` and the `h1`/`.tit` headings in `index.html`. Change both.
+- Each drawing comes as `.wide` (computers) and `.slim` (phones). The path with class `desk` is the ground line, which `ground()` stretches to the full width.
+- `REST` in `page.js` is where the pen waits, in each drawing's own coordinates. It must not cover a face or a word.
 
-- **Colors:** `--bg-primary: #0D1117`, `--accent-cyan: #58A6FF`, `--accent-orange: #D7BA7D`, `--accent-green: #3FB950`
-- **Fonts:** IBM Plex Sans (body), JetBrains Mono (headings/code) via Google Fonts
-- **Background:** Dot grid pattern via radial gradient
+### Notes
 
-### Page Interaction Patterns
+Front matter: `title`, optional `link` (the title then points there, and the note stays out of the sitemap) and optional `image` for sharing. The first paragraph is what the front page shows.
 
-**Easter egg state machine** (managed by `updateState()` in inline script):
-`DEFAULT` → click logo → `TYPING` (animation) → `READY` (prompt) → click → `PLAYING` (Pong game) → click/Escape → `DEFAULT`
+### Design
 
-**Expandable content cards:** `.highlight-card` click toggles corresponding `.content-section[data-id]` visibility. Uses `aria-expanded` and `aria-controls` for accessibility.
+White page, ink `#141414`, one blue `#1238E0`. Newsreader for everything people read, Instrument Sans for small labels. No other colours. `images/share.png` (1200x630) is the picture shown when a link is shared.
 
-**Image modal:** Speaking photos open in a modal with focus trapping and Escape-to-close.
+### Copy
+
+The words are Patrick's own and were settled line by line. Do not rewrite them unasked. Keep it simple, clear and witty, never marketing. No prices.
 
 ### Accessibility
 
-The site uses skip links, ARIA attributes (`aria-expanded`, `aria-controls`, `aria-modal`, `aria-labelledby`), semantic HTML5 landmarks, and `prefers-reduced-motion` support. Maintain these patterns when modifying interactive elements.
-
-### SEO
-
-`index.html` contains Open Graph tags, Twitter Cards, canonical URL, and Schema.org Person JSON-LD. Update `sitemap.xml` if adding pages.
+Keep the skip links, landmarks, focus styles, `aria-label`s on the drawings, 44px tap targets and the calm version.

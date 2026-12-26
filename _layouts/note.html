@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<a class="skip s" href="#note">Skip to the note</a>
+{% include header.html %}
+<main>
+<article class="w note" id="note">
+<h1>{{ page.title | smartify }}</h1>
+<time class="s g" datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+<div class="text">
+{{ content }}
+{%- if page.link %}
+<p><a href="{{ page.link }}">Read it on {{ page.link | split: "/" | slice: 2 | first | remove: "www." }}</a></p>
+{%- endif %}
+<p class="s more"><a href="/notes/">All notes</a></p>
+</div>
+</article>
+</main>

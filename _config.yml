@@ -1,0 +1,17 @@
+# GitHub Pages builds the site with Jekyll on every push to main. Nothing to install.
+title: Patrick Swanson
+description: I’m a journalist who teaches people to build things, makes news anchors dance and makes things. What are you building?
+url: https://patrickswanson.com
+email: patrick@patrickswanson.com
+lang: en
+timezone: America/Los_Angeles
+future: true            # a note dated "today" shows up in every time zone
+theme: null             # no GitHub theme, the design is all in style.css
+permalink: /notes/:title/
+home_notes: 5           # how many notes the front page shows
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: note }
+
+exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock, vendor]

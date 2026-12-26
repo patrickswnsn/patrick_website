@@ -1,0 +1,1 @@
+<li><time class="s g" datetime="{{ note.date | date: "%Y-%m-%d" }}">{{ note.date | date: "%B %Y" }}</time><div><h3><a href="{{ note.link | default: note.url }}">{{ note.title | smartify }}</a></h3>{{ note.excerpt }}</div></li>

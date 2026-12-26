@@ -1,0 +1,59 @@
+{%- assign description = page.description | default: site.description -%}
+{%- if page.layout == "note" %}{% assign description = page.excerpt | strip_html | strip_newlines | truncate: 200 %}{% endif -%}
+{%- assign heading = page.title | default: site.title | smartify -%}
+<!doctype html>
+<html lang="{{ site.lang }}" class="calm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ heading | escape_once }}{% unless page.home %} – {{ site.title }}{% endunless %}</title>
+<meta name="description" content="{{ description | escape_once }}">
+<meta name="author" content="{{ site.title }}">
+<link rel="canonical" href="{{ page.link | default: page.url | absolute_url }}">
+<meta property="og:type" content="{% if page.layout == "note" %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ heading | escape_once }}">
+<meta property="og:description" content="{{ description | escape_once }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.image | default: "/images/share.png" | absolute_url }}">
+{%- unless page.image %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I’m a journalist who teaches people to build things. Below it, a blue line drawing of someone at a laptop and a waving robot.">
+{%- endunless %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@patrickswnsn">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}: Notes" href="/feed.xml">
+<link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+{%- if page.home %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Patrick Swanson",
+  "url": "https://patrickswanson.com",
+  "image": "https://patrickswanson.com/images/Swanson.jpg",
+  "email": "mailto:{{ site.email }}",
+  "jobTitle": "Journalist & Co-founder",
+  "description": {{ site.description | jsonify }},
+  "worksFor": { "@type": "Organization", "name": "Verso", "url": "https://verso.ink", "description": "An AI studio that makes tools for newsrooms and creators" },
+  "knowsLanguage": ["en", "de"],
+  "sameAs": ["https://github.com/patrickswnsn", "https://linkedin.com/in/patrickswnsn", "https://x.com/patrickswnsn", "https://instagram.com/patrickswnsn"]
+}
+</script>
+{%- endif %}
+</head>
+<body{% unless page.home %} class="inner"{% endunless %}>
+{{ content }}
+{% include footer.html %}
+{%- if page.home %}
+<script src="/page.js"></script>
+{%- endif %}
+</body>
+</html>

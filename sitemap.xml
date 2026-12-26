@@ -1,9 +1,11 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://patrickswanson.com/</loc>
-        <lastmod>2026-02-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>1.0</priority>
-    </url>
-</urlset> 
+<url><loc>{{ site.url }}/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+<url><loc>{{ site.url }}/notes/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{%- for note in site.posts %}{% unless note.link %}
+<url><loc>{{ note.url | absolute_url }}</loc><lastmod>{{ note.date | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endunless %}{% endfor %}
+</urlset>

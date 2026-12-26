@@ -1,3 +1,9 @@
 *.png
 !favicons/*.png
 !apple-touch-icon.png
+!images/*.png
+_site/
+.jekyll-cache/
+.bundle/
+vendor/
+Gemfile.lock

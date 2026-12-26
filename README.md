@@ -1,0 +1,41 @@
+# patrickswanson.com
+
+## Add a note
+
+1. [Start a new file in `_posts`](https://github.com/patrickswnsn/patrick_website/new/main/_posts).
+2. Name it with the date and a few words, like `2026-12-26-we-did-nothing.md`. The words become the web address: `patrickswanson.com/notes/we-did-nothing/`.
+3. Write:
+
+   ```
+   ---
+   title: We did nothing
+   ---
+   The first paragraph also shows up on the front page. [This is a link](https://verso.ink).
+
+   Anything after that is only on the note's own page.
+   ```
+
+4. Press "Commit changes". The note is online a minute or two later.
+
+**To point at something somewhere else**, add a `link`. The title then goes straight there:
+
+```
+---
+title: Failing is fun
+link: https://jsk.stanford.edu/news/failing-fun
+---
+One or two lines on why.
+```
+
+If a title has a colon in it, put the whole title in "quotes". For a picture, upload it to `images` and write `![What it shows](/images/name.jpg)`.
+
+The front page shows the five newest notes. All of them are at `/notes/`, and people can follow along at `/feed.xml`.
+
+## Change something else
+
+- **The words on the front page:** `index.html`. The three big headlines are also in `page.js`, at the top. Change both.
+- **The footer:** `_includes/footer.html`
+- **The drawings:** `_includes/drawings/`
+- **How it looks:** `style.css`
+
+Everything on the `main` branch is live.
