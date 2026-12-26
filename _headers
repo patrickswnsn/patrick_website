@@ -1,0 +1,3 @@
+# Cloudflare only: keep the test copy out of search engines
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex

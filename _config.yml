@@ -14,4 +14,5 @@ defaults:
   - scope: { path: "", type: posts }
     values: { layout: note }
 
+include: [_headers]
 exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock, vendor, wrangler.jsonc, node_modules]
