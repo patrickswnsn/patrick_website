@@ -17,6 +17,7 @@
   --rule: #cfcfcf;
   --pad: clamp(20px, 5vw, 72px);
   --big: min(7.7vw, 16.4svh, 144px);
+  --low: clamp(30px, 6.6svh, 72px); /* the space under each headline's screen */
 }
 * {
   box-sizing: border-box;
@@ -323,7 +324,7 @@ button:focus-visible {
 }
 .live .why {
   padding-right: 64px;
-  padding-bottom: max(clamp(16px, 3.4svh, 36px), env(safe-area-inset-bottom));
+  padding-bottom: var(--low);
 }
 .live .next:not(.told, :focus-visible) {
   opacity: 0;
@@ -332,7 +333,7 @@ button:focus-visible {
   display: inline-flex;
   position: absolute;
   right: max(var(--pad), calc(50vw - 900px + var(--pad)));
-  bottom: clamp(12px, 2.8svh, 30px);
+  bottom: calc(var(--low) - 2px);
   z-index: 3;
   width: 44px;
   height: 44px;
@@ -483,7 +484,7 @@ button:focus-visible {
 }
 
 .live .scene:last-child .band {
-  margin-bottom: clamp(20px, 4.4svh, 44px);
+  margin-bottom: var(--low);
 }
 @media (min-width: 700px) {
   .live .scene:last-child .pic {
@@ -653,6 +654,7 @@ button:focus-visible {
 @media (max-width: 699px) {
   :root {
     --big: min(12.6vw, 8.4svh, 68px);
+    --low: clamp(12px, 2.6svh, 24px);
   }
   body {
     font-size: 19px;
@@ -666,10 +668,10 @@ button:focus-visible {
   }
   .live .why {
     padding-right: 0;
-    padding-bottom: max(clamp(56px, 9svh, 72px), env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--low) + 48px);
   }
   .live .next {
-    bottom: 10px;
+    bottom: var(--low);
     right: auto;
     left: calc(50% - 22px);
   }
@@ -689,7 +691,7 @@ button:focus-visible {
     font-size: 15px;
   }
   .live .scene:last-child .band {
-    margin-bottom: 62px;
+    margin-bottom: calc(var(--low) + 52px);
   }
   .ask {
     gap: 14px;
