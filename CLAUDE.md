@@ -17,6 +17,8 @@ bundle install
 bundle exec jekyll serve
 ```
 
+Cloudflare can also build a test copy of a branch (`wrangler.jsonc`, `.ruby-version`; build command `bundle install && bundle exec jekyll build`). The live site does not use it.
+
 Opening `index.html` directly does not work: it contains Liquid tags.
 
 ## Architecture

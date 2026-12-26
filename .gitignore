@@ -7,3 +7,5 @@ _site/
 .bundle/
 vendor/
 Gemfile.lock
+.wrangler/
+node_modules/

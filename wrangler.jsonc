@@ -1,0 +1,6 @@
+// Only for the test copy on Cloudflare. The live site comes from GitHub Pages.
+{
+  "name": "patrick-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./_site" }
+}
