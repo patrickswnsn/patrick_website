@@ -29,7 +29,7 @@ Opening `index.html` directly does not work: it contains Liquid tags.
 - `style.css`: all styling
 - `_layouts/default.html`: head, SEO tags, JSON-LD. `_layouts/note.html`: one note
 - `_includes/`: header, footer, one row in the list of notes (`note-row.html`, with `note-from.html` for its logo and date), and `drawings/` (inline SVG)
-- `_posts/`: the notes, one Markdown file each. `README.md` explains how to add one
+- `_posts/`: the notes, one Markdown file each. `docs/writing-notes.md` explains how to add one
 - `notes/index.html`, `feed.xml`, `sitemap.xml`: generated from `_posts`
 - `fonts/`: self-hosted Newsreader and Instrument Sans
 

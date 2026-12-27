@@ -1,7 +1,3 @@
-*.png
-!favicons/*.png
-!apple-touch-icon.png
-!images/*.png
 _site/
 .jekyll-cache/
 .bundle/
@@ -9,3 +5,4 @@ vendor/
 Gemfile.lock
 .wrangler/
 node_modules/
+.DS_Store

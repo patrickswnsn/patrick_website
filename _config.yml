@@ -15,4 +15,4 @@ defaults:
     values: { layout: note }
 
 include: [_headers]
-exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock, vendor, wrangler.jsonc, node_modules]
+exclude: [README.md, CLAUDE.md, docs, Gemfile, Gemfile.lock, vendor, wrangler.jsonc, node_modules]

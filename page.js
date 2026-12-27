@@ -1,3 +1,5 @@
+// The pencil on the front page. It writes a headline, draws its picture, then crosses out
+// the ending and writes the next one. Scrolling decides which of the three is on.
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement,
