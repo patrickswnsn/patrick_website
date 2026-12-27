@@ -53,7 +53,7 @@ Of course, the improv mindset is just one tool out of many — useful in some si
 
 Together with my friend and JSK colleague Kaveh Waddell, I am channeling this philosophy into a new project: We are starting a company that aims to empower journalists, business leaders and non-profits worldwide to use cutting-edge technology like AI creatively and thoughtfully. As we prepare to launch, we know that stepping into the future with an openness to experiment and keep learning is not just important, but also extremely fun.
 
-We hope you will join us as we [reimagine journalism for the AI age](https://jskfellows.stanford.edu/its-time-to-reimagine-journalism-for-the-ai-age-2e63eec1c123). If you are interested in working with us, get in touch! As a first step, we are designing AI training programs and tools for newsrooms and are currently booking workshops starting in July. You can reach us at [patrick@verso.ink](mailto:patrick@verso.ink) and [kaveh@verso.ink](mailto:kaveh@verso.ink).
+We hope you will join us as we [reimagine journalism for the AI age](https://jskfellows.stanford.edu/its-time-to-reimagine-journalism-for-the-ai-age-2e63eec1c123). If you are interested in working with us, get in touch!
 
 For now, as I continue my journey both in and out of Stanford’s classes, I am reminded that sometimes, the best preparation for a new chapter is simply to show up, ready to embrace whatever comes. This isn’t just about facing the unknown. It’s also about trusting myself — my judgment, my experience and my creativity.
 
