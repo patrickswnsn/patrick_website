@@ -51,27 +51,38 @@ let size = 80,
   run = 0,
   at = -1,
   tip = { x: 0, y: 0 },
-  live = false;
+  live = false,
+  pace = 1, // how fast the pen works
+  busy = false,
+  since = 0;
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 class Stop extends Error {}
 const ok = (id) => {
   if (id !== run) throw new Stop();
 };
-const nap = async (ms, id) => {
-  await wait(ms);
-  ok(id);
-};
 const tween = (ms, id, f) =>
   new Promise((done, no) => {
-    const t0 = performance.now();
+    let last = performance.now(),
+      spent = 0;
     (function go(t) {
       if (id !== run) return no(new Stop());
-      const k = Math.min(1, Math.max(0, (t - t0) / ms));
+      spent += Math.max(0, t - last) * pace;
+      last = Math.max(last, t);
+      const k = Math.min(1, spent / ms);
       f(k);
       k < 1 ? requestAnimationFrame(go) : done();
-    })(t0);
+    })(last);
   });
+// short pauses add up, so a hurried pen can write several letters in one frame
+let owed = 0;
+const nap = async (ms, id) => {
+  ok(id);
+  owed += ms;
+  if (owed / pace < 12) return;
+  const all = owed;
+  owed = 0;
+  await tween(all, id, () => {});
+};
 const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2);
 const box = (el) => {
   const a = el.getBoundingClientRect(),
@@ -301,10 +312,25 @@ function clean() {
   $$('.done').forEach((e) => e.classList.remove('done'));
   $$('.stage .pic').forEach(whole);
 }
+const seen = new Set();
+try {
+  [...(sessionStorage.seen || '')].forEach((n) => seen.add(+n));
+} catch {}
+const remember = (i) => {
+  seen.add(i);
+  try {
+    sessionStorage.seen = [...seen].join('');
+  } catch {}
+};
 async function show(i) {
   const id = ++run,
     first = at < 0,
     [v, rest_] = LINES[i];
+  // the whole show once; quicker for people who leave early or have seen this screen in this visit
+  pace = seen.has(i) ? 3 : busy ? 2 : 1;
+  busy = true;
+  since = performance.now();
+  owed = 0;
   at = i;
   next.classList.remove('told');
   try {
@@ -342,6 +368,8 @@ async function show(i) {
     await rest(id);
     await nap(400, id);
     tell(s); // the words wait for the drawing
+    busy = false;
+    remember(i);
   } catch (e) {
     if (!(e instanceof Stop)) throw e;
   }
@@ -350,6 +378,7 @@ function settle(i) {
   // no show, just the finished screen
   const id = ++run;
   at = i;
+  busy = false;
   clean();
   scenes.forEach((s, n) => {
     s.classList.toggle('on', n === i);
@@ -368,6 +397,24 @@ function settle(i) {
     }
   });
 }
+
+// scroll, tap or press a key while the pen is still busy, and it hurries up
+const hurry = () => {
+  if (live && busy && performance.now() - since > 700) pace = 6;
+};
+let wheel = 0;
+addEventListener(
+  'wheel',
+  (e) => {
+    if (e.timeStamp - wheel > 250) hurry(); // a new push, not the end of the one that brought you here
+    wheel = e.timeStamp;
+  },
+  { passive: true },
+);
+stage.addEventListener('pointerdown', hurry, { passive: true });
+addEventListener('keydown', (e) => {
+  if (!e.repeat && [' ', 'Enter', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) hurry();
+});
 
 // scrolling is what moves the edit along
 const far = () => track.offsetHeight - stage.offsetHeight;

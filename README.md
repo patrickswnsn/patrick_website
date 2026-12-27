@@ -3,12 +3,12 @@
 ## Add a note
 
 1. [Start a new file in `_posts`](https://github.com/patrickswnsn/patrick_website/new/main/_posts).
-2. Name it with the date and a few words, like `2026-12-26-we-did-nothing.md`. The words become the web address: `patrickswanson.com/notes/we-did-nothing/`.
+2. Name it with the date and a few words, like `2026-12-26-once-upon-a-potato.md`. The words become the web address: `patrickswanson.com/notes/once-upon-a-potato/`.
 3. Write:
 
    ```
    ---
-   title: We did nothing
+   title: Once upon a potato
    ---
    The first paragraph also shows up on the front page. [This is a link](https://verso.ink).
 

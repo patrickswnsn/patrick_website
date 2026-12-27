@@ -39,6 +39,7 @@ Opening `index.html` directly does not work: it contains Liquid tags.
 
 - `html.live`: the animated version. `html.calm`: three plain scenes stacked, used without JavaScript, with `prefers-reduced-motion`, or in very low windows. Both must always contain all the text.
 - Every animation step checks a run id and throws `Stop` when a newer scene has started. Keep that when adding steps, or fast scrolling breaks.
+- `pace` is how fast the pen works. A tap, a new scroll or a key while it is drawing makes it hurry (`hurry()`), and screens already seen in this visit go faster. There is deliberately no skip button. Use `tween` and `nap` for all timing, never `setTimeout`, or the pen cannot hurry.
 - The headlines exist twice: `LINES` in `page.js` and the `h1`/`.tit` headings in `index.html`. Change both.
 - Each drawing comes as `.wide` (computers) and `.slim` (phones). The path with class `desk` is the ground line, which `ground()` stretches to the full width.
 - `REST` in `page.js` is where the pen waits, in each drawing's own coordinates. It must not cover a face or a word.
