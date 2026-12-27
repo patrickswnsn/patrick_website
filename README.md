@@ -27,6 +27,16 @@ link: https://jsk.stanford.edu/news/failing-fun
 One or two lines on why.
 ```
 
+**For something longer**, add a `summary`. The front page then shows that instead of the first paragraph. If it was published somewhere else first, add `original` with the address:
+
+```
+---
+title: We're at the beginning of something better
+summary: Small newsrooms used to die because they could only pay two people. Now two can be enough.
+original: https://verso.ink/posts/beginning-of-something-better/
+---
+```
+
 If a title has a colon in it, put the whole title in "quotes". For a picture, upload it to `images` and write `![What it shows](/images/name.jpg)`.
 
 The front page shows the five newest notes. All of them are at `/notes/`, and people can follow along at `/feed.xml`.

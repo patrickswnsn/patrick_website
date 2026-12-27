@@ -371,7 +371,7 @@ function settle(i) {
 
 // scrolling is what moves the edit along
 const far = () => track.offsetHeight - stage.offsetHeight;
-const where = () => Math.max(0, Math.min(LAST, Math.round((-track.getBoundingClientRect().top / far()) * LAST)));
+const where = () => Math.max(0, Math.min(LAST, Math.floor((-track.getBoundingClientRect().top / far()) * LINES.length)));
 const look = () => {
   if (!live) return;
   const i = where();
@@ -380,7 +380,7 @@ const look = () => {
 next.addEventListener('click', (e) => {
   if (at === LAST) return;
   e.preventDefault();
-  scrollTo({ top: track.getBoundingClientRect().top + scrollY + (far() * (at + 1)) / LAST });
+  scrollTo({ top: track.getBoundingClientRect().top + scrollY + (far() * (at + 1.5)) / LINES.length });
 });
 addEventListener('scroll', look, { passive: true });
 let W = innerWidth,

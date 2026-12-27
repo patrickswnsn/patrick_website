@@ -12,6 +12,9 @@ layout: default
 {%- if page.link %}
 <p><a href="{{ page.link }}">Read it on {{ page.link | split: "/" | slice: 2 | first | remove: "www." }}</a></p>
 {%- endif %}
+{%- if page.original %}
+<p class="s g">First published on <a href="{{ page.original }}">{{ page.original | split: "/" | slice: 2 | first | remove: "www." }}</a></p>
+{%- endif %}
 <p class="s more"><a href="/notes/">All notes</a></p>
 </div>
 </article>

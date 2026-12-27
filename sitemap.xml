@@ -5,7 +5,7 @@ layout: null
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>{{ site.url }}/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
 <url><loc>{{ site.url }}/notes/</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
-{%- for note in site.posts %}{% unless note.link %}
+{%- for note in site.posts %}{% unless note.link or note.original %}
 <url><loc>{{ note.url | absolute_url }}</loc><lastmod>{{ note.date | date: "%Y-%m-%d" }}</lastmod></url>
 {%- endunless %}{% endfor %}
 </urlset>

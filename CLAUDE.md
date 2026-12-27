@@ -44,7 +44,7 @@ Opening `index.html` directly does not work: it contains Liquid tags.
 
 ### Notes
 
-Front matter: `title`, optional `link` (the title then points there, and the note stays out of the sitemap) and optional `image` for sharing. The first paragraph is what the front page shows.
+Front matter: `title`, optional `link` (the title then points there, and the note stays out of the sitemap), optional `summary` (shown on the front page instead of the first paragraph), optional `original` (where it was published first; becomes the canonical address and keeps the note out of the sitemap) and optional `image` for sharing. Without a `summary`, the front page shows the first paragraph.
 
 ### Design
 

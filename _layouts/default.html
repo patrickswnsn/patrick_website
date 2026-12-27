@@ -1,5 +1,5 @@
 {%- assign description = page.description | default: site.description -%}
-{%- if page.layout == "note" %}{% assign description = page.excerpt | strip_html | strip_newlines | truncate: 200 %}{% endif -%}
+{%- if page.layout == "note" %}{% assign description = page.summary | default: page.excerpt | strip_html | strip_newlines | truncate: 200 %}{% endif -%}
 {%- assign heading = page.title | default: site.title | smartify -%}
 <!doctype html>
 <html lang="{{ site.lang }}" class="calm">
@@ -9,7 +9,7 @@
 <title>{{ heading | escape_once }}{% unless page.home %} – {{ site.title }}{% endunless %}</title>
 <meta name="description" content="{{ description | escape_once }}">
 <meta name="author" content="{{ site.title }}">
-<link rel="canonical" href="{{ page.link | default: page.url | absolute_url }}">
+<link rel="canonical" href="{{ page.link | default: page.original | default: page.url | absolute_url }}">
 <meta property="og:type" content="{% if page.layout == "note" %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ heading | escape_once }}">
