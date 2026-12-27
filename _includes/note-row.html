@@ -1,4 +1,4 @@
 <li{% if include.late %} class="late"{% endif %}>{% include note-from.html %}
 
-<h3><a href="{{ note.url }}">{{ note.title | smartify }}</a></h3>{% if note.summary %}<p>{{ note.summary }}</p>{% else %}{{ note.excerpt }}{% endif %}
+<h3><a href="{{ note.url }}">{{ note.title | smartify }}</a></h3>{% if note.summary %}<p>{{ note.summary | smartify }}</p>{% else %}{{ note.excerpt }}{% endif %}
 {%- if note.kind or note.language %}<p class="tags s">{% if note.kind %}<span>{{ note.kind }}</span>{% endif %}{% if note.language %}<span>{{ note.language }}</span>{% endif %}</p>{% endif %}</li>

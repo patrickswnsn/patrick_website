@@ -1,6 +1,6 @@
 ---
 title: We're at the beginning of something better
-summary: Small newsrooms used to die because they could only pay two people. Now two can be enough.
+summary: You used to need eight people to start a newsroom. I think two can do it now. This is a talk I gave in Vienna about why I'm optimistic.
 original: https://verso.ink/posts/beginning-of-something-better/
 outlet: verso
 kind: Essay

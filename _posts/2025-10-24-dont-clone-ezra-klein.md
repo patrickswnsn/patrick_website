@@ -5,8 +5,10 @@ outlet: die-presse
 kind: Podcast
 language: German
 ---
-*Die Presse* cloned a journalist's voice. Good for reading articles aloud, I said, but I want to hear the real Ezra Klein trip over his words.
+The Austrian newspaper *Die Presse* used AI to clone a journalist's voice. Now the clone reads articles to people. They asked me if that's a good idea.
 
-Same with Taylor Swift. There are millions of fake songs of hers by now, and nobody wants to hear them. I want to see her in concert.
+For this, it is. If you have a hard time with the small print, you can now listen instead. That didn't exist before, and it makes the product better.
 
-I also told them why journalists don't trust technology. We got burned twice, first by the internet and then by social media. I understand it. But now the biggest dream in many newsrooms is that nothing changes, and I think we can dream bigger than that.
+But I wouldn't want a clone to host a podcast. I'm a huge fan of Ezra Klein from the New York Times, and I want to hear the real one. I even want to hear him trip over his words. It's the same with Taylor Swift. There are millions of fake Taylor Swift songs by now, and nobody wants to hear them. I want to see her in concert.
+
+So let the AI read the articles. Then you have more time for the things that people want from you.

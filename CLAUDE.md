@@ -56,6 +56,8 @@ Outlet logos are one-colour SVGs in the ink colour, never in brand colours. Whit
 
 The words are Patrick's own and were settled line by line. Do not rewrite them unasked. Keep it simple, clear and witty, never marketing. No prices.
 
+Notes sound like Patrick explaining something to a friend: first what the thing is, then what he thinks and why, in plain full sentences with one real example. The title says what the note is about. The joke comes from what really happened, never from a skipped step or a snappy last line. Only facts and opinions he has actually said.
+
 ### Accessibility
 
 Keep the skip links, landmarks, focus styles, `aria-label`s on the drawings, 44px tap targets and the calm version.
