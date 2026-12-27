@@ -761,7 +761,7 @@ button:focus-visible {
     aspect-ratio: 6/5;
     object-position: 50% 12%;
   }
-  .notes:not(.all) li:nth-child(n + 5) {
+  .rows .late {
     display: none;
   }
   .hire h2 {
@@ -932,6 +932,15 @@ button:focus-visible {
   padding: 1em;
   background: #f4f4f4;
   font-size: 0.75em;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+}
+.go a {
+  padding: 8px 0;
 }
 .text .more {
   margin-top: 2em;

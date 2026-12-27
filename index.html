@@ -33,11 +33,21 @@ title: Patrick Swanson
 <section class="w sec hire" id="hire">{% include drawings/crowd.html %}<div class="two"><h2>You can <a class="nb" href="mailto:{{ site.email }}?subject=I%20want%20to%20hire%20you">hire me</a> to build, teach or&nbsp;talk.</h2><div><p>Most talks about AI and media feel like a funeral. At mine, we plan the future. You may have to play a&nbsp;game.</p><p>I speak English and German.</p></div></div></section>
 
 <section class="w sec notes" id="notes"><h2>Notes</h2><ul class="rows">
-{%- for note in site.posts limit: site.home_notes %}
-{% include note-row.html %}
+{%- comment %} The newest notes in English and the newest in other languages, sorted by date. Phones leave out the last of each. {% endcomment %}
+{%- assign english = site.posts | where_exp: "n", "n.language == nil" %}
+{%- assign other = site.posts | where_exp: "n", "n.language != nil" %}
+{%- assign a = english | slice: 0, site.home_notes %}
+{%- assign b = other | slice: 0, site.home_notes %}
+{%- assign last_a = a | last %}
+{%- assign last_b = b | last %}
+{%- assign picks = a | concat: b | sort: "date" | reverse %}
+{%- for note in picks %}
+{%- assign late = false %}
+{%- if note.url == last_a.url or note.url == last_b.url %}{% assign late = true %}{% endif %}
+{% include note-row.html late=late %}
 {%- endfor %}
 </ul>
-{%- if site.posts.size > site.home_notes %}
+{%- if site.posts.size > picks.size %}
 <p class="s more"><a href="/notes/">All notes</a></p>
 {%- endif %}
 </section>

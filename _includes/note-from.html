@@ -1,0 +1,4 @@
+{%- assign outlet = site.data.outlets[note.outlet] -%}
+<p class="from">
+{%- if outlet %}<img src="/images/outlets/{{ note.outlet }}.svg" alt="{{ outlet.name }}" width="{{ outlet.width }}" height="{{ outlet.height }}">{% elsif note.outlet %}<b class="s">{{ note.outlet }}</b>{% endif -%}
+<time class="s g" datetime="{{ note.date | date: "%Y-%m-%d" }}">{{ note.date | date: "%B %Y" }}</time></p>

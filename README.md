@@ -17,14 +17,16 @@
 
 4. Press "Commit changes". The note is online a minute or two later.
 
-**To point at something somewhere else**, add a `link`. The title then goes straight there:
+**To point at something somewhere else**, add a `link`. The note gets its own little page, with the link at the end:
 
 ```
 ---
 title: Failing is fun
 link: https://jsk.stanford.edu/news/failing-fun
 ---
-One or two lines on why.
+One or two lines that make people curious. These also show up in the list.
+
+Then the best bits, in a few short paragraphs. People should get something out of it even if they never click.
 ```
 
 **For something longer**, add a `summary`. The front page then shows that instead of the first paragraph. If it was published somewhere else first, add `original` with the address:
@@ -51,7 +53,7 @@ A long note with two or more `##` headings gets a list of them beside the text o
 
 If a title has a colon in it, put the whole title in "quotes". For a picture, upload it to `images` and write `![What it shows](/images/name.jpg)`.
 
-The front page shows the six newest notes (four on phones). All of them are at `/notes/`, and people can follow along at `/feed.xml`.
+The front page shows the three newest notes in English and the three newest in other languages (two of each on phones). All of them are at `/notes/`, and people can follow along at `/feed.xml`.
 
 ## Change something else
 

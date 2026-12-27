@@ -1,6 +1,4 @@
-{%- assign outlet = site.data.outlets[note.outlet] -%}
-<li><p class="from">
-{%- if outlet %}<img src="/images/outlets/{{ note.outlet }}.svg" alt="{{ outlet.name }}" width="{{ outlet.width }}" height="{{ outlet.height }}">{% elsif note.outlet %}<b class="s">{{ note.outlet }}</b>{% endif -%}
-<time class="s g" datetime="{{ note.date | date: "%Y-%m-%d" }}">{{ note.date | date: "%B %Y" }}</time></p>
-<h3><a href="{{ note.link | default: note.url }}"{% if note.language == "German" %} hreflang="de"{% endif %}>{{ note.title | smartify }}</a></h3>{% if note.summary %}<p>{{ note.summary }}</p>{% else %}{{ note.excerpt }}{% endif %}
+<li{% if include.late %} class="late"{% endif %}>{% include note-from.html %}
+
+<h3><a href="{{ note.url }}">{{ note.title | smartify }}</a></h3>{% if note.summary %}<p>{{ note.summary }}</p>{% else %}{{ note.excerpt }}{% endif %}
 {%- if note.kind or note.language %}<p class="tags s">{% if note.kind %}<span>{{ note.kind }}</span>{% endif %}{% if note.language %}<span>{{ note.language }}</span>{% endif %}</p>{% endif %}</li>

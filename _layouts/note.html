@@ -18,7 +18,9 @@ layout: default
 <div class="text">
 {{ content }}
 {%- if page.link %}
-<p><a href="{{ page.link }}">Read it on {{ page.link | split: "/" | slice: 2 | first | remove: "www." }}</a></p>
+{%- assign outlet = site.data.outlets[page.outlet] %}
+<p class="go"><a href="{{ page.link }}"{% if page.language == "German" %} hreflang="de"{% endif %}>{% case page.kind %}{% when "Radio" %}Listen to the interview{% when "Podcast" %}Listen to the podcast{% when "Video" %}Watch the video{% when nil %}Read the whole thing{% else %}Read the {{ page.kind | downcase }}{% endcase %}</a>
+<span class="s g">{% if page.outlet %}{{ outlet.name | default: page.outlet }}{% else %}{{ page.link | split: "/" | slice: 2 | first | remove: "www." }}{% endif %}{% if page.language %}, in {{ page.language }}{% endif %}</span></p>
 {%- endif %}
 {%- if page.original %}
 <p class="s g">First published on <a href="{{ page.original }}">{{ page.original | split: "/" | slice: 2 | first | remove: "www." }}</a></p>

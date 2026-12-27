@@ -6,3 +6,5 @@ kind: Interview
 language: German
 ---
 That will be us, I told *Der Standard*.
+
+The interview is about the race to get there. It has money, power and a lot that can go wrong. Who will control the first super AI? And how do we make sure it wants to keep us around?

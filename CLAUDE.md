@@ -28,7 +28,7 @@ Opening `index.html` directly does not work: it contains Liquid tags.
 - `note.js`: marks the current section in the list beside a long note
 - `style.css`: all styling
 - `_layouts/default.html`: head, SEO tags, JSON-LD. `_layouts/note.html`: one note
-- `_includes/`: header, footer, one row in the list of notes, and `drawings/` (inline SVG)
+- `_includes/`: header, footer, one row in the list of notes (`note-row.html`, with `note-from.html` for its logo and date), and `drawings/` (inline SVG)
 - `_posts/`: the notes, one Markdown file each. `README.md` explains how to add one
 - `notes/index.html`, `feed.xml`, `sitemap.xml`: generated from `_posts`
 - `fonts/`: self-hosted Newsreader and Instrument Sans
@@ -46,7 +46,7 @@ Opening `index.html` directly does not work: it contains Liquid tags.
 
 ### Notes
 
-Front matter: `title`, optional `link` (the title then points there, and the note stays out of the sitemap), optional `summary` (shown on the front page instead of the first paragraph), optional `original` (where it was published first; becomes the canonical address and keeps the note out of the sitemap) and optional `image` for sharing. For the list: optional `outlet` (a key in `_data/outlets.yml`, or any name), `kind` (Podcast, Interview, Video, Essay ...) and `language` (only when not English). Without a `summary`, the front page shows the first paragraph.
+Front matter: `title`, optional `link` (the piece the note is about; the layout puts it at the end as "Listen to the podcast", "Read the interview" and so on, depending on `kind`). Every card opens the note's own page, never another site, so a note with a `link` needs a few short paragraphs of its own, with only facts from the piece, optional `summary` (shown on the front page instead of the first paragraph), optional `original` (where it was published first; becomes the canonical address and keeps the note out of the sitemap) and optional `image` for sharing. For the list: optional `outlet` (a key in `_data/outlets.yml`, or any name), `kind` (Podcast, Interview, Video, Essay ...) and `language` (only when not English). Without a `summary`, the front page shows the first paragraph. The front page picks the `home_notes` newest notes without a `language` and the same number with one.
 
 ### Design
 
