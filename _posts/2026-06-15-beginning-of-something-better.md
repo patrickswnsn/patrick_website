@@ -2,6 +2,8 @@
 title: We're at the beginning of something better
 summary: Small newsrooms used to die because they could only pay two people. Now two can be enough.
 original: https://verso.ink/posts/beginning-of-something-better/
+outlet: verso
+kind: Essay
 ---
 *Most talks about AI and media are eulogies. This one, which I gave to journalists at the fjum AI Media Day in Vienna and have edited and translated here, argues the opposite: Right now is the best moment in living memory to go independent and start a newsroom.*
 

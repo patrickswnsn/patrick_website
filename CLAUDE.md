@@ -25,6 +25,7 @@ Opening `index.html` directly does not work: it contains Liquid tags.
 
 - `index.html`: the front page
 - `page.js`: the pen on the front page. No dependencies
+- `note.js`: marks the current section in the list beside a long note
 - `style.css`: all styling
 - `_layouts/default.html`: head, SEO tags, JSON-LD. `_layouts/note.html`: one note
 - `_includes/`: header, footer, one row in the list of notes, and `drawings/` (inline SVG)
@@ -44,11 +45,11 @@ Opening `index.html` directly does not work: it contains Liquid tags.
 
 ### Notes
 
-Front matter: `title`, optional `link` (the title then points there, and the note stays out of the sitemap), optional `summary` (shown on the front page instead of the first paragraph), optional `original` (where it was published first; becomes the canonical address and keeps the note out of the sitemap) and optional `image` for sharing. Without a `summary`, the front page shows the first paragraph.
+Front matter: `title`, optional `link` (the title then points there, and the note stays out of the sitemap), optional `summary` (shown on the front page instead of the first paragraph), optional `original` (where it was published first; becomes the canonical address and keeps the note out of the sitemap) and optional `image` for sharing. For the list: optional `outlet` (a key in `_data/outlets.yml`, or any name), `kind` (Podcast, Interview, Video, Essay ...) and `language` (only when not English). Without a `summary`, the front page shows the first paragraph.
 
 ### Design
 
-White page, ink `#141414`, one blue `#1238E0`. Newsreader for everything people read, Instrument Sans for small labels. No other colours. `images/share.png` (1200x630) is the picture shown when a link is shared.
+Outlet logos are one-colour SVGs in the ink colour, never in brand colours. White page, ink `#141414`, one blue `#1238E0`. Newsreader for everything people read, Instrument Sans for small labels. No other colours. `images/share.png` (1200x630) is the picture shown when a link is shared.
 
 ### Copy
 

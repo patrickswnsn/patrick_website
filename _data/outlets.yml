@@ -1,0 +1,12 @@
+# The logos in the list of notes. A note picks one with "outlet: zdfheute".
+# The files are in images/outlets, all in one ink colour. Width and height are the size on the page.
+oe1: { name: Ö1, width: 32, height: 32 }
+der-standard: { name: Der Standard, width: 32, height: 32 }
+falter: { name: Falter, width: 70, height: 22 }
+die-presse: { name: Die Presse, width: 109, height: 20 }
+zdfheute: { name: ZDFheute, width: 99, height: 22 }
+nieman-lab: { name: Nieman Lab, width: 118, height: 19 }
+medientage: { name: Medientage München, width: 137, height: 26 }
+jsk: { name: JSK Journalism Fellowships, width: 155, height: 24 }
+verso: { name: Verso, width: 30, height: 28 }
+ganz-offen-gesagt: { name: Ganz offen gesagt, width: 56, height: 34 }

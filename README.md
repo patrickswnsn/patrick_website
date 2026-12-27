@@ -37,9 +37,21 @@ original: https://verso.ink/posts/beginning-of-something-better/
 ---
 ```
 
+**For an interview or a podcast**, date the note to the day it came out and add these lines. All of them are optional:
+
+```
+outlet: falter
+kind: Interview
+language: German
+```
+
+`outlet` puts a logo above the note. The logos live in `images/outlets` and are listed in `_data/outlets.yml`. Without a logo there, the note shows the outlet's name as you wrote it. `kind` and `language` become the little tags.
+
+A long note with two or more `##` headings gets a list of them beside the text on wide screens.
+
 If a title has a colon in it, put the whole title in "quotes". For a picture, upload it to `images` and write `![What it shows](/images/name.jpg)`.
 
-The front page shows the five newest notes. All of them are at `/notes/`, and people can follow along at `/feed.xml`.
+The front page shows the six newest notes (four on phones). All of them are at `/notes/`, and people can follow along at `/feed.xml`.
 
 ## Change something else
 

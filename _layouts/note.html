@@ -4,9 +4,17 @@ layout: default
 <a class="skip s" href="#note">Skip to the note</a>
 {% include header.html %}
 <main>
-<article class="w note" id="note">
+{%- assign parts = content | split: '<h2 id="' %}
+<article class="w note{% if parts.size > 2 %} long{% endif %}" id="note">
 <h1>{{ page.title | smartify }}</h1>
 <time class="s g" datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+{%- if parts.size > 2 %}
+<nav class="toc s" aria-label="In this note"><ul>
+{%- for part in parts offset: 1 %}
+<li><a href="#{{ part | split: '"' | first }}">{{ part | split: "</h2>" | first | split: '">' | last }}</a></li>
+{%- endfor %}
+</ul></nav>
+{%- endif %}
 <div class="text">
 {{ content }}
 {%- if page.link %}
@@ -19,3 +27,6 @@ layout: default
 </div>
 </article>
 </main>
+{%- if parts.size > 2 %}
+<script src="/note.js" defer></script>
+{%- endif %}
