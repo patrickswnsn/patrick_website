@@ -8,7 +8,7 @@ timezone: America/Los_Angeles
 future: true            # a note dated "today" shows up in every time zone
 theme: null             # no GitHub theme, the design is all in style.css
 permalink: /notes/:title/
-home_notes: 3           # the front page shows this many notes in English and this many in other languages
+home_notes: 3           # number of recent notes after the three picks
 
 defaults:
   - scope: { path: "", type: posts }

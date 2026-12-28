@@ -1,4 +1,5 @@
 ---
+pick: 3
 title: Failing is fun
 summary: At Stanford I took a class in improv theater. I played a high priest, an astronaut on Mars and a guest at an alien dinner party. This is what I think journalists can learn from it.
 original: https://jsk.stanford.edu/news/failing-fun

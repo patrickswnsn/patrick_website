@@ -1,4 +1,5 @@
 ---
+pick: 1
 title: We're at the beginning of something better
 summary: Right now is the best moment in living memory to start a newsroom. This is a talk I gave in Vienna about why.
 original: https://verso.ink/posts/beginning-of-something-better/

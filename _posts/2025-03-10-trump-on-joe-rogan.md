@@ -1,10 +1,12 @@
 ---
-title: I watched Trump on Joe Rogan six or seven times
+pick: 2
+title: We made a robot listen to Joe Rogan
+summary: Nieman Lab did the math. It would take you about 240 days to listen to every episode. That’s if you don’t sleep.
 link: https://www.niemanlab.org/2025/03/this-ai-tool-could-give-newsrooms-eyes-and-ears-where-they-dont-have-them/
 outlet: nieman-lab
 kind: Article
 ---
-Then my business partner Kaveh and I built a robot that listens to Joe Rogan for us. Nieman Lab wrote a story about it.
+I watched Trump on Joe Rogan six or seven times. Then my business partner Kaveh and I built a robot that listens to Joe Rogan for us. Nieman Lab wrote a story about it.
 
 The interview is three hours long, and I felt like it was a big moment for our culture. I really wanted to understand what was going on. But nobody can listen to everything Joe Rogan does. Nieman Lab did the math: it would take you about 240 days without a break.
 
