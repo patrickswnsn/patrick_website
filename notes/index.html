@@ -6,7 +6,9 @@ description: Little notes by Patrick Swanson.
 <a class="skip s" href="#notes">Skip to the notes</a>
 {% include header.html %}
 <main>
-<section class="w notes all" id="notes"><h1>Notes</h1><ul class="rows">
+<section class="w notes all" id="notes"><h1>Notes</h1>
+{% include start-here.html %}
+<ul class="rows">
 {%- for note in site.posts %}
 {% include note-row.html %}
 {%- endfor %}

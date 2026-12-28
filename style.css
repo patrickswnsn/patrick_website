@@ -551,6 +551,59 @@ button:focus-visible {
   border-top: 1px solid var(--ink);
   padding-top: 18px;
 }
+.start-here {
+  margin: clamp(24px, 3vw, 48px) 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px clamp(28px, 3.4vw, 56px);
+  font-size: clamp(21px, 1.8vw, 30px);
+  line-height: 1.25;
+}
+.start-here p {
+  padding-top: 10px;
+  font-style: italic;
+}
+.start-here ol {
+  grid-column: 2 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pick;
+}
+.start-here a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: 10px 0;
+  text-decoration: none;
+  counter-increment: pick;
+  text-wrap: pretty;
+}
+.start-here span {
+  text-decoration: underline var(--pen) 1px;
+}
+.start-here a::before {
+  content: counter(pick);
+  flex: 0 0 1.25em;
+  color: var(--pen);
+  text-align: center;
+  font-style: italic;
+  box-shadow: 0 0 0 1.6px;
+  border-radius: 55% 44% 53% 46%;
+  transform: rotate(-8deg);
+}
+.start-here li:nth-child(2) a::before {
+  transform: rotate(7deg);
+}
+@media (max-width: 999px) {
+  .start-here {
+    grid-template-columns: 1fr;
+  }
+  .start-here ol {
+    grid-column: auto;
+  }
+}
 .rows {
   margin-top: clamp(18px, 2.4vw, 34px);
   display: grid;

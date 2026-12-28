@@ -52,3 +52,5 @@ image: /images/improv-class.jpg
 - If a title has a colon in it, put the whole title in "quotes".
 - For a picture, upload it to `images` and write `![What it shows](/images/name.jpg)`.
 - The front page shows the three newest notes in English and the three newest in other languages (two of each on phones). All of them are at `/notes/`, and people can follow along at `/feed.xml`.
+
+- To change the three “New here?” picks on both pages, edit `_includes/start-here.html`. Use the post filename without `.md` inside each `post_url` tag.
