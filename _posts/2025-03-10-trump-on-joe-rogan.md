@@ -1,7 +1,7 @@
 ---
 pick: 2
 title: We made a robot listen to Joe Rogan
-summary: Nieman Lab did the math. It would take you about 240 days to listen to every episode. That’s if you don’t sleep.
+summary: It would take a human journalist 240 days without sleep to listen to every episode. So Kaveh and I built Roganbot.
 link: https://www.niemanlab.org/2025/03/this-ai-tool-could-give-newsrooms-eyes-and-ears-where-they-dont-have-them/
 outlet: nieman-lab
 kind: Article
